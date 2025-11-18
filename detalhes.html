@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Detalhes da Ocorrência</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0d7ff2",
+            primarySoft: "#e1efff",
+            bgSoft: "#f5f7fa"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgSoft">
+  <header class="bg-white border-b">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center gap-3">
+      <a href="lista.html"
+        class="inline-flex items-center justify-center rounded-full border border-slate-200 w-8 h-8 text-slate-500">
+        <span class="material-symbols-outlined text-base">arrow_back</span>
+      </a>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Detalhes da ocorrência</p>
+        <h1 id="titulo-ocorrencia" class="text-lg font-semibold text-slate-900">VTR</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-24 space-y-4 text-xs">
+    <section id="bloco-dados" class="bg-white rounded-2xl shadow-sm p-4 space-y-2">
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3">
+      <h2 class="text-sm font-semibold text-slate-900">Status SILOMS</h2>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+          <div>
+            <p class="text-xs font-medium text-slate-800">Indisponibilidade lançada?</p>
+            <p id="txt-siloms-ind" class="text-[11px] text-slate-500">-</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="det-siloms-ind" class="sr-only peer" />
+            <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-primary transition"></span>
+            <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+          <div>
+            <p class="text-xs font-medium text-slate-800">Disponibilidade lançada?</p>
+            <p id="txt-siloms-disp" class="text-[11px] text-slate-500">-</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="det-siloms-disp" class="sr-only peer" />
+            <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-emerald-500 transition"></span>
+            <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3">
+      <h2 class="text-sm font-semibold text-slate-900">Descrição da solução</h2>
+      <textarea id="det-solucao" rows="4" class="w-full rounded-lg border-slate-200"
+        placeholder="Descreva a solução aplicada ao problema..."></textarea>
+    </section>
+
+    <div class="flex justify-between items-center pt-2">
+      <button id="btn-excluir"
+        class="px-4 py-2 rounded-full bg-red-50 text-red-600 flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">delete</span>Excluir ocorrência
+      </button>
+      <button id="btn-salvar"
+        class="px-4 py-2 rounded-full bg-primary text-white flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">save</span>Salvar alterações
+      </button>
+    </div>
+  </main>
+
+  <nav class="nav-bottom fixed bottom-0 inset-x-0 border-t bg-white/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-around text-slate-500">
+      <a href="entrada.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">edit_note</span><span>Entrada</span>
+      </a>
+      <a href="lista.html" class="flex flex-col items-center gap-1 active">
+        <span class="material-symbols-outlined icon">view_list</span><span>Lista</span>
+      </a>
+      <a href="dashboard.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">analytics</span><span>Análise</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => FrotaApp.initDetalhesPage());
+  </script>
+</body>
+</html>

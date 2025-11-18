@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Lista de Ocorrências</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0d7ff2",
+            primarySoft: "#e1efff",
+            bgSoft: "#f5f7fa"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgSoft">
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Indisponibilidades</p>
+        <h1 class="text-lg md:text-xl font-semibold text-slate-900">Controle de indisponibilidades</h1>
+      </div>
+      <a href="dashboard.html"
+        class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+        <span class="material-symbols-outlined text-sm">insights</span>Painel
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-4 pb-24 space-y-4">
+    <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-slate-400">search</span>
+        <input id="busca-texto" class="w-full border-0 focus:ring-0 text-sm"
+          placeholder="Buscar por placa, prefixo, modelo ou motivo" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <select id="filtro-data" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+          <option value="todas">Todas as datas</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="365">Últimos 12 meses</option>
+        </select>
+        <select id="filtro-tipo" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+          <option value="todos">Todos os tipos</option>
+          <option value="pessoal">Pessoal</option>
+          <option value="carga">Carga</option>
+          <option value="especial">Especial</option>
+        </select>
+        <select id="filtro-siloms" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+          <option value="todos">Status SILOMS</option>
+          <option value="pendente">Pendentes</option>
+          <option value="enviado">Enviados</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="lista-ocorrencias" class="space-y-3 pb-10 text-xs">
+    </section>
+  </main>
+
+  <nav class="nav-bottom fixed bottom-0 inset-x-0 border-t bg-white/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-around text-slate-500">
+      <a href="entrada.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">edit_note</span><span>Entrada</span>
+      </a>
+      <a href="lista.html" class="flex flex-col items-center gap-1 active">
+        <span class="material-symbols-outlined icon">view_list</span><span>Lista</span>
+      </a>
+      <a href="dashboard.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">analytics</span><span>Análise</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => FrotaApp.initListaPage());
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>Registrar Indisponibilidade</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0d7ff2",
+            primarySoft: "#e1efff",
+            bgSoft: "#f5f7fa"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgSoft">
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Entrada</p>
+      <h1 class="text-lg md:text-xl font-semibold text-slate-900">Registrar nova indisponibilidade</h1>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-4 pb-24">
+    <form id="form-registrar" class="bg-white rounded-2xl shadow-sm p-4 md:p-6 space-y-6 text-xs">
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold text-slate-900">Identificação da viatura</h2>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Viatura / Modelo *</label>
+            <input id="input-modelo" class="w-full rounded-lg border-slate-200" required />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Prefixo *</label>
+            <input id="input-prefixo" class="w-full rounded-lg border-slate-200" required />
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Placa *</label>
+            <input id="input-placa" class="w-full rounded-lg border-slate-200 uppercase" required />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Tipo de viatura *</label>
+            <select id="input-tipo-viatura" class="w-full rounded-lg border-slate-200" required>
+              <option value="">Selecione</option>
+              <option value="pessoal">Pessoal</option>
+              <option value="carga">Carga</option>
+              <option value="especial">Especial</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold text-slate-900">Detalhes da indisponibilidade</h2>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Data da ocorrência *</label>
+            <input type="date" id="input-data-ocorrencia" class="w-full rounded-lg border-slate-200" required />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Categoria / Motivo principal *</label>
+            <select id="input-categoria" class="w-full rounded-lg border-slate-200" required>
+              <option value="">Selecione</option>
+              <option value="Pane elétrica">Pane elétrica</option>
+              <option value="Problema de motor">Problema de motor</option>
+              <option value="Manutenção preventiva">Manutenção preventiva</option>
+              <option value="Pneu furado">Pneu furado</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-500 mb-1">Descrição do problema *</label>
+          <textarea id="input-motivo" rows="3"
+            class="w-full rounded-lg border-slate-200"
+            placeholder="Descreva o problema com o máximo de detalhes..." required></textarea>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold text-slate-900">Controle SILOMS</h2>
+        <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+          <div>
+            <p class="text-xs font-medium text-slate-800">Indisponibilidade lançada no SILOMS?</p>
+            <p class="text-[11px] text-slate-500">Marque quando o registro for lançado no sistema oficial.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="input-siloms-ind" class="sr-only peer" />
+            <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-primary transition"></span>
+            <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+          </label>
+        </div>
+      </section>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <a href="lista.html" class="px-4 py-2 rounded-full bg-slate-100 text-slate-600">Cancelar</a>
+        <button type="submit" class="px-4 py-2 rounded-full bg-primary text-white">Salvar ocorrência</button>
+      </div>
+    </form>
+  </main>
+
+  <nav class="nav-bottom fixed bottom-0 inset-x-0 border-t bg-white/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-around text-slate-500">
+      <a href="entrada.html" class="flex flex-col items-center gap-1 active">
+        <span class="material-symbols-outlined icon">edit_note</span><span>Entrada</span>
+      </a>
+      <a href="lista.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">view_list</span><span>Lista</span>
+      </a>
+      <a href="dashboard.html" class="flex flex-col items-center gap-1">
+        <span class="material-symbols-outlined icon">analytics</span><span>Análise</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => FrotaApp.initRegistrarPage());
+  </script>
+</body>
+</html>
